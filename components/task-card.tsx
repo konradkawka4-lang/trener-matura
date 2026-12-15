@@ -1,16 +1,16 @@
 'use client'
 
 import { useState } from 'react'
-import { ArrowRight, Check, Shuffle, X } from 'lucide-react'
+import { ArrowRight, Check, RotateCcw, Shuffle, X } from 'lucide-react'
 import { MathText } from '@/components/math-text'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import type { TaskAttempt } from '@/lib/use-progress'
 import type { Task } from '@/lib/task-schema'
 
-const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F']
+export const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F']
 
-function Explanation({ text }: { text: string }) {
+export function Explanation({ text }: { text: string }) {
   const steps = text
     .split('\n')
     .map((step) => step.trim())
@@ -40,10 +40,21 @@ type TaskCardProps = {
   savedAttempt?: TaskAttempt
   onCheck: (attempt: TaskAttempt) => void
   onNext: () => void
-  onRandom: () => void
+  onRandom?: () => void
+  nextLabel?: string
+  onRetry?: () => void
 }
 
-export function TaskCard({ task, label, savedAttempt, onCheck, onNext, onRandom }: TaskCardProps) {
+export function TaskCard({
+  task,
+  label,
+  savedAttempt,
+  onCheck,
+  onNext,
+  onRandom,
+  nextLabel = 'Następne zadanie',
+  onRetry,
+}: TaskCardProps) {
   const [selected, setSelected] = useState<number | null>(savedAttempt?.selected ?? null)
   const checked = savedAttempt !== undefined
   const shownSelection = checked ? savedAttempt.selected : selected
@@ -141,13 +152,21 @@ export function TaskCard({ task, label, savedAttempt, onCheck, onNext, onRandom 
           </div>
           <div className="flex flex-wrap gap-3">
             <Button size="lg" onClick={onNext}>
-              Następne zadanie
+              {nextLabel}
               <ArrowRight aria-hidden="true" />
             </Button>
-            <Button size="lg" variant="outline" onClick={onRandom}>
-              <Shuffle aria-hidden="true" />
-              Losuj zadanie
-            </Button>
+            {!savedAttempt.correct && onRetry && (
+              <Button size="lg" variant="outline" onClick={onRetry}>
+                <RotateCcw aria-hidden="true" />
+                Spróbuj ponownie
+              </Button>
+            )}
+            {onRandom && (
+              <Button size="lg" variant="outline" onClick={onRandom}>
+                <Shuffle aria-hidden="true" />
+                Losuj zadanie
+              </Button>
+            )}
           </div>
         </div>
       )}

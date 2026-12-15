@@ -23,10 +23,10 @@ export function ProgressHeader({ tasks, progress, onReset }: ProgressHeaderProps
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex flex-col gap-1">
           <p className="font-mono text-xs uppercase tracking-widest text-primary">
-            Matura 2026 · poziom podstawowy
+            Trening zadań maturalnych
           </p>
-          <h1 className="text-balance text-3xl font-semibold tracking-tight md:text-4xl">
-            Trening z matematyki
+          <h1 className="text-balance text-2xl font-semibold tracking-tight md:text-3xl">
+            Trener Maturalny – Matematyka (poziom podstawowy)
           </h1>
         </div>
         <Button

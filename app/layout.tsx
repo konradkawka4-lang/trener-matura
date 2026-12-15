@@ -16,7 +16,7 @@ const plexMono = IBM_Plex_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'Matura 2026 – trening z matematyki',
+  title: 'Trener Maturalny – Matematyka (poziom podstawowy)',
   description:
     'Rozwiązuj zadania maturalne z matematyki (poziom podstawowy): funkcje, ciągi i planimetria. Postęp zapisuje się automatycznie.',
   generator: 'v0.app',

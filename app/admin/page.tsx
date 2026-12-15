@@ -6,7 +6,7 @@ import { isAdmin, isAdminConfigured } from '@/lib/admin-session'
 import { logout } from './actions'
 
 export const dynamic = 'force-dynamic'
-export const metadata: Metadata = { title: 'Panel admina – Matura 2026', robots: { index: false } }
+export const metadata: Metadata = { title: 'Panel admina – Trener Maturalny', robots: { index: false } }
 
 export default async function AdminPage() {
   const configured = isAdminConfigured()
@@ -16,7 +16,7 @@ export default async function AdminPage() {
     <main className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col gap-6 px-4 py-8 md:py-12">
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex flex-col gap-1">
-          <p className="font-mono text-xs uppercase tracking-widest text-primary">Matura 2026 · panel</p>
+          <p className="font-mono text-xs uppercase tracking-widest text-primary">Trener Maturalny · panel</p>
           <h1 className="text-3xl font-semibold tracking-tight">Dodawanie zadań</h1>
         </div>
         <div className="flex items-center gap-4 text-sm">
