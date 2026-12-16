@@ -1,7 +1,6 @@
 import { buttonVariants } from '@/components/ui/button'
 
-export const CKE_FORMULAS_URL =
-  'https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Informatory/2024/Wybrane_wzory_matematyczne_EM2025.pdf'
+export const CKE_FORMULAS_URL = '/wzory-cke.pdf'
 
 /** Opens the official CKE math formula sheet PDF in a new tab. */
 export function CkeFormulasLink() {
