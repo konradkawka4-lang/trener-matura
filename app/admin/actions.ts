@@ -54,8 +54,18 @@ export async function addTasks(_prev: ActionState, formData: FormData): Promise<
     return { ok: false, message: `Błąd walidacji${where}: ${issue.message}` }
   }
 
+  const rows = result.data.map((task) => ({
+    section: task.section,
+    question: task.question,
+    options: task.options,
+    correct_answer: task.correct_answer,
+    explanation: task.explanation,
+    points: task.points,
+    svg: task.svg ?? null,
+  }))
+
   const supabase = createServiceClient()
-  const { error } = await supabase.from('tasks').insert(result.data)
+  const { error } = await supabase.from('tasks').insert(rows)
   if (error) return { ok: false, message: `Błąd bazy danych: ${error.message}` }
 
   revalidatePath('/')

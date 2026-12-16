@@ -8,6 +8,13 @@ export const newTaskSchema = z
     correct_answer: z.number().int().min(0).max(5),
     explanation: z.string().trim().max(4000).default(''),
     points: z.number().int().min(1).max(10).default(1),
+    svg: z
+      .string()
+      .trim()
+      .max(50_000)
+      .nullable()
+      .optional()
+      .transform((val) => (typeof val === 'string' && val.length === 0 ? null : val)),
   })
   .strict()
   .refine((task) => task.correct_answer < task.options.length, {

@@ -8,7 +8,7 @@ export async function getTasks(): Promise<Task[]> {
   const supabase = createPublicClient()
   const { data, error } = await supabase
     .from('tasks')
-    .select('id, section, question, options, correct_answer, explanation, points')
+    .select('id, section, question, options, correct_answer, explanation, points, svg')
     .order('id', { ascending: true })
 
   if (error) throw new Error(`Nie udało się pobrać zadań: ${error.message}`)
