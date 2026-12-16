@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { AlertCircle, ArrowLeft, Check, CheckCircle2, Clock, RotateCcw, X } from 'lucide-react'
+import { CkeFormulasLink } from '@/components/cke-formulas-link'
 import { MathText } from '@/components/math-text'
 import { Explanation, LETTERS } from '@/components/task-card'
 import { TaskDiagram } from '@/components/task-diagram'
@@ -192,6 +193,7 @@ export function MockExam({ tasks, onFinish, onExit }: MockExamProps) {
               {formatClock(secondsLeft)}
             </div>
 
+            <CkeFormulasLink />
             <Button variant="outline" size="sm" onClick={handleExit}>
               <ArrowLeft aria-hidden="true" />
               Wróć
