@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { AlertCircle, ArrowLeft, Check, CheckCircle2, Clock, RotateCcw, X } from 'lucide-react'
 import { MathText } from '@/components/math-text'
 import { Explanation, LETTERS } from '@/components/task-card'
+import { TaskDiagram } from '@/components/task-diagram'
 import { Button } from '@/components/ui/button'
 import type { Task } from '@/lib/task-schema'
 import { cn } from '@/lib/utils'
@@ -225,6 +226,8 @@ export function MockExam({ tasks, onFinish, onExit }: MockExamProps) {
                   </p>
                 </div>
 
+                <TaskDiagram svg={task.svg} />
+
                 <h2
                   id={`exam-task-${task.id}-title`}
                   className="text-pretty text-lg font-medium leading-relaxed md:text-xl"
@@ -419,6 +422,8 @@ export function MockExam({ tasks, onFinish, onExit }: MockExamProps) {
                       : `Błędna · 0 / ${task.points} pkt`}
                 </span>
               </div>
+
+              <TaskDiagram svg={task.svg} />
 
               <h4 className="text-pretty text-lg font-medium leading-relaxed md:text-xl">
                 <MathText text={task.question} />

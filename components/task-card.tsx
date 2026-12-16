@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { ArrowRight, Check, RotateCcw, Shuffle, X } from 'lucide-react'
 import { MathText } from '@/components/math-text'
+import { TaskDiagram } from '@/components/task-diagram'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import type { TaskAttempt } from '@/lib/use-progress'
@@ -70,6 +71,8 @@ export function TaskCard({
           {task.points} pkt
         </p>
       </div>
+
+      <TaskDiagram svg={task.svg} />
 
       <h2 id={`task-${task.id}-title`} className="text-pretty text-xl font-medium leading-relaxed md:text-2xl">
         <MathText text={task.question} />
